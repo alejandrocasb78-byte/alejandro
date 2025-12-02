@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="product-title-page">Panadería Artesanal - Pan de Masa Madre Clásico</title>
+    <link rel="stylesheet" href="../../Diseño.css">
+    <link rel="stylesheet" href="Panes.css"> 
+</head>
+<body>
+
+    <nav class="navbar main-nav">
+        <h1 class="logo">ESTEPA</h1>
+        <div class="menu">
+            <a href="../tortas/index.html">Tortas</a>
+            <a href="index.html">Panes</a>
+            <a href="../galletas/index.html">Galletas</a>
+            <a href="../sandwiches/index.html">Sandwiches</a>
+            <a href="../pets/index.html">Pets</a>
+        </div>
+    </nav>
+    
+    <header class="product-header">
+        <a href="index.html" class="back-link">&larr; Volver a Panes</a>
+    </header>
+
+    <section class="product-detail-container">
+        
+        <div class="product-image-area">
+            <div id="product-main-img" class="product-main-img masa-madre-clasico-img"></div>
+        </div>
+
+        <div class="product-info-area">
+            
+            <h2 class="product-detail-title" id="product-detail-title">Pan de Masa Madre Clásico</h2>
+            
+            <div class="product-variations">
+                <p>Selecciona el tipo:</p>
+                <div class="variation-buttons">
+                    <button class="var-btn active" data-variety="clasico" onclick="changeVariety('clasico', this)">Clásico</button>
+                    <button class="var-btn" data-variety="semillas" onclick="changeVariety('semillas', this)">Semillas</button>
+                    <button class="var-btn" data-variety="aceitunas" onclick="changeVariety('aceitunas', this)">Aceitunas</button>
+                </div>
+            </div>
+            
+            <div class="product-tags">
+                <span class="tag tag-pan-base">Base: Harina de Trigo</span>
+                <span class="tag tag-type">Fermentación Lenta</span>
+            </div>
+            
+            <p class="product-description-full" id="product-description-full">
+                Nuestro pan estrella. Hecho con fermentación natural de larga duración (24h+), lo que le da su corteza crujiente, miga aireada y el característico sabor ligeramente ácido.
+            </p>
+        </div>
+        
+    </section>
+    
+    <footer class="footer">
+        <p>&copy; 2025 ESTEPA. Hecho por el Mejor Hermano del Mundo.</p>
+    </footer>
+    
+    
+    <script>
+        // 1. Objeto con los datos de las variedades
+        const masaMadreData = {
+            'clasico': {
+                title: "Pan de Masa Madre Clásico",
+                description: "Pan de miga tierna y corteza dorada y crujiente, ideal para disfrutar recién hecho o perfectamente tostado en tus sándwiches.",
+                imageClass: "masa-madre-clasico-img"
+            },
+            'semillas': {
+                title: "Pan de Masa Madre con Semillas",
+                description: "Pan de masa madre elaborado con una mezcla de semillas: sésamo, linaza, sésamo negro y girasol. Una textura crujiente y un sabor rústico.",
+                imageClass: "masa-madre-semillas-img"
+            },
+            'aceitunas': {
+                title: "Pan de Masa Madre con Aceitunas",
+                description: "Pan de masa madre tradicional, de miga suave y textura ligeramente elástica, con una corteza crujiente y perfumado con aceitunas y romero.",
+                imageClass: "masa-madre-aceitunas-img"
+            }
+        };
+
+        // 2. Función para cambiar la variedad
+        function changeVariety(varietyKey, clickedButton) {
+            const data = masaMadreData[varietyKey];
+            
+            // A. Cambiar Título y Descripción
+            document.getElementById('product-title-page').textContent = "Panadería Artesanal - " + data.title;
+            document.getElementById('product-detail-title').textContent = data.title;
+            document.getElementById('product-description-full').textContent = data.description;
+
+            // B. Cambiar Imagen (usando clases CSS)
+            const imgElement = document.getElementById('product-main-img');
+            // Quitamos todas las clases de imagen específicas antes de añadir la nueva
+            imgElement.className = imgElement.className.replace(/\bmasa-madre-.*-img\b/g, ''); 
+            // Añadimos la nueva clase de imagen
+            imgElement.classList.add(data.imageClass);
+            
+            // C. Actualizar estado de los botones (Activo/Inactivo)
+            const buttons = document.querySelectorAll('.var-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            clickedButton.classList.add('active');
+        }
+    </script>
+</body>
+</html>

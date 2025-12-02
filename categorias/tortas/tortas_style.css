@@ -1,0 +1,97 @@
+/* Estilos Específicos para la Categoría Tortas */
+
+/* 1. AJUSTES DE MARGEN SUPERIOR para la sección principal */
+.category-page-margin {
+    padding-top: var(--spacing-lg); 
+    padding-bottom: var(--spacing-lg);
+    background-color: var(--color-background); /* Color de fondo claro */
+    min-height: 80vh; 
+}
+
+/* 2. TÍTULO DE LA SECCIÓN */
+.category-title {
+    font-family: var(--font-heading);
+    color: var(--color-primary); 
+    font-size: 2.5em;
+    margin-bottom: var(--spacing-lg);
+    text-align: center;
+}
+
+/* 3. CUADRÍCULA Y TARJETAS */
+
+.preview-grid {
+    display: grid;
+    /* 3 columnas */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-md);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.preview-card {
+    background-color: #FFFFFF;
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); 
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-decoration: none;
+    color: var(--color-text-dark);
+}
+
+.preview-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+}
+
+/* ESTILO DE IMAGEN (Aplicando la URL a todas las tarjetas) */
+.card-img {
+    height: 250px; 
+    background-size: cover;
+    background-position: center;
+    border-radius: var(--border-radius);
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    
+    /* APLICACIÓN DE LA URL SOLICITADA A TODAS LAS IMÁGENES */
+    background-image: url('https://amoradulce.com/wp-content/uploads/2019/12/Torta-chocolate-1_04_13_2024-scaled.jpg');
+    background-color: #EFEFEF; 
+}
+
+/* Nota: Al usar la misma URL, las clases específicas como .chocolate-img, .zanahoria-img, etc. 
+   no son necesarias por ahora, pero las mantenemos en el HTML para el futuro. */
+
+.card-info {
+    background-color: #FFFFFF; 
+    padding: var(--spacing-sm) var(--spacing-md);
+    text-align: center;
+    border-radius: var(--border-radius);
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    height: 70px; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-info h4 {
+    font-family: var(--font-heading);
+    font-size: 1.1em;
+    margin-bottom: 3px;
+    margin-top: 0;
+}
+
+.product-price {
+    font-size: 0.95em;
+    color: var(--color-accent); 
+    font-weight: bold;
+    margin: 0;
+}
+
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+    .preview-grid {
+        grid-template-columns: 1fr;
+    }
+}

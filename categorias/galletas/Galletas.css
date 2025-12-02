@@ -1,0 +1,268 @@
+/* ---------------------------------------------------- */
+/* --- 1. ESTILOS DE PÁGINA DE CATEGORÍA (index.html) --- */
+/* ---------------------------------------------------- */
+
+.category-page-margin {
+    padding-top: var(--spacing-lg); 
+    padding-bottom: var(--spacing-lg);
+    background-color: var(--color-background); 
+    min-height: 80vh; 
+}
+
+.category-title {
+    font-family: var(--font-heading);
+    color: var(--color-primary); 
+    font-size: 2.5em;
+    margin-bottom: var(--spacing-lg);
+    text-align: center;
+}
+
+/* Cuadrícula de Productos */
+.preview-grid {
+    display: grid;
+    /* 3 columnas, min de 250px */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+    gap: var(--spacing-md);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.preview-card {
+    background-color: #FFFFFF;
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); 
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-decoration: none;
+    color: var(--color-text-dark);
+}
+
+.preview-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+}
+
+/* Imagen de Tarjeta */
+.card-img {
+    height: 200px; 
+    background-size: cover;
+    background-position: center;
+    border-radius: var(--border-radius);
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    background-color: #FEE799; /* Color de fondo base para galletas */
+}
+
+/* Información y Precio en la Tarjeta */
+.card-info {
+    background-color: #FFFFFF; 
+    padding: var(--spacing-sm) var(--spacing-md);
+    text-align: center;
+    border-radius: var(--border-radius);
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    height: 70px; /* Ajuste para dar espacio al precio */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-info h4 {
+    font-family: var(--font-heading);
+    font-size: 1.1em;
+    margin: 0;
+    margin-bottom: 2px; /* Espacio entre título y precio */
+}
+
+/* Estilo del Precio */
+.product-price {
+    font-size: 1.0em;
+    font-weight: bold;
+    color: var(--color-accent); /* Melocotón/Acento */
+    margin-top: 5px; 
+}
+
+
+/* ---------------------------------------------------- */
+/* --- 2. ESTILOS DE PÁGINA DE DETALLE DE PRODUCTO --- */
+/* ---------------------------------------------------- */
+
+.product-header {
+    max-width: 1200px;
+    margin: var(--spacing-md) auto;
+    padding: 0 var(--spacing-md);
+}
+
+.back-link {
+    color: var(--color-text-dark);
+    text-decoration: none;
+    font-size: 0.9em;
+    display: inline-block;
+    padding: 5px 0;
+    transition: color 0.3s;
+}
+
+.back-link:hover {
+    color: var(--color-accent);
+}
+
+.product-detail-container {
+    display: flex;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--spacing-sm) var(--spacing-md) var(--spacing-lg);
+    gap: var(--spacing-lg);
+}
+
+.product-image-area {
+    flex: 1; 
+}
+
+.product-main-img {
+    width: 100%;
+    /* Relación de aspecto 1:1 para galletas */
+    padding-top: 100%; 
+    background-size: cover;
+    background-position: center;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    background-color: #FEE799; 
+}
+
+.product-info-area {
+    flex: 1; 
+    display: flex;
+    flex-direction: column;
+}
+
+.product-detail-title {
+    font-family: var(--font-heading);
+    color: var(--color-primary);
+    font-size: 2.5em;
+    margin-top: 0;
+    margin-bottom: var(--spacing-sm);
+}
+
+.product-description-full {
+    font-size: 1.1em;
+    line-height: 1.6;
+    color: var(--color-text-dark);
+    margin-bottom: var(--spacing-md);
+}
+
+/* Estilos de Tags de Galletas */
+.product-tags {
+    margin-bottom: var(--spacing-md);
+}
+
+.tag {
+    font-size: 0.85em;
+    padding: 5px 10px;
+    border-radius: 4px;
+    margin-right: 10px;
+    font-weight: bold;
+    color: var(--color-text-dark);
+    background-color: #EFEFEF;
+}
+
+.tag-galleta-base {
+    background-color: var(--color-accent); 
+    color: #FFF;
+}
+
+/* ---------------------------------------------------- */
+/* --- 3. CLASES DE IMAGEN ESPECÍFICAS DE GALLETAS (Index Grid) --- */
+/* ---------------------------------------------------- */
+
+.galleta-chocolate-nueces-img {
+    background-image: url('../../img/galletas/chocolate-nueces-preview.jpg');
+}
+.galleta-mantequilla-img {
+    background-image: url('../../img/galletas/mantequilla-preview.jpg');
+}
+.galleta-ojitos-img {
+    background-image: url('../../img/galletas/ojitos-preview.jpg');
+}
+.galleta-pistacho-img {
+    background-image: url('../../img/galletas/pistacho-preview.jpg');
+}
+.galleta-personalizadas-img {
+    background-image: url('../../img/galletas/personalizadas-preview.jpg');
+}
+.galleta-avena-img {
+    background-image: url('../../img/galletas/avena-preview.jpg');
+}
+.galleta-cajitas-nutella-img {
+    background-image: url('../../img/galletas/cajitas-nutella-preview.jpg');
+}
+
+
+/* ---------------------------------------------------- */
+/* --- 4. CLASES DE IMAGEN ESPECÍFICAS DE GALLETAS (Product Detail) --- */
+/* ---------------------------------------------------- */
+
+/* Chocolate y Nueces (clasica.html) */
+.galleta-nueces-clasica-img {
+    background-image: url('../../img/galletas/detalle-chocolate-nueces-clasica.jpg');
+    background-color: #E2C799; 
+}
+
+/* Mantequilla (mantequilla.html) */
+.galleta-mantequilla-detail-img {
+    background-image: url('../../img/galletas/detalle-mantequilla.jpg');
+    background-color: #F8E5CE;
+}
+
+/* Ojitos (ojitos.html) - Usamos la de Guayaba como estática */
+.galleta-ojitos-guayaba-img {
+    background-image: url('../../img/galletas/detalle-ojitos-guayaba.jpg');
+    background-color: #F8E5CE;
+}
+
+/* Pistacho (pistacho.html) - Usamos la Clásica como estática */
+.galleta-pistacho-clasico-img {
+    background-image: url('../../img/galletas/detalle-pistacho-clasico.jpg');
+    background-color: #D3EBCB;
+}
+
+/* Avena (avena.html) - Usamos la de Pasas como estática */
+.galleta-avena-pasas-img {
+    background-image: url('../../img/galletas/detalle-avena-pasas.jpg');
+    background-color: #F0D49C;
+}
+
+/* Personalizadas (personalizadas.html) */
+.galleta-personalizadas-detail-img {
+    background-image: url('../../img/galletas/detalle-personalizadas.jpg');
+    background-color: #F0F8FF;
+}
+
+/* Cajitas Nutella (cajitas_nutella.html) */
+.galleta-nutella-detail-img {
+    background-image: url('../../img/galletas/detalle-cajitas-nutella.jpg');
+    background-color: #A16B5F;
+}
+
+
+/* ---------------------------------------------------- */
+/* --- 5. RESPONSIVO (AJUSTES PARA MÓVILES) --- */
+/* ---------------------------------------------------- */
+
+@media (max-width: 768px) {
+    /* Cuadrícula de Categoría */
+    .preview-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Detalle de Producto: apila las columnas */
+    .product-detail-container {
+        flex-direction: column;
+        gap: var(--spacing-md);
+    }
+    
+    /* Asegura que la imagen sea cuadrada en móvil */
+    .product-main-img {
+        padding-top: 100%; 
+    }
+}

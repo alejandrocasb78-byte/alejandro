@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="product-title-page">Panadería Artesanal - Baguette Clásica</title>
+    <link rel="stylesheet" href="../../Diseño.css">
+    <link rel="stylesheet" href="Panes.css"> 
+</head>
+<body>
+
+    <nav class="navbar main-nav">
+        <h1 class="logo">ESTEPA</h1>
+        <div class="menu">
+            <a href="../tortas/index.html">Tortas</a>
+            <a href="index.html">Panes</a>
+            <a href="../galletas/index.html">Galletas</a>
+            <a href="../sandwiches/index.html">Sandwiches</a>
+            <a href="../pets/index.html">Pets</a>
+        </div>
+    </nav>
+    
+    <header class="product-header">
+        <a href="index.html" class="back-link">&larr; Volver a Panes</a>
+    </header>
+
+    <section class="product-detail-container">
+        
+        <div class="product-image-area">
+            <div id="product-main-img" class="product-main-img baguette-clasica-img"></div>
+        </div>
+
+        <div class="product-info-area">
+            
+            <h2 class="product-detail-title" id="product-detail-title">Baguette Clásica</h2>
+            
+            <div class="product-variations">
+                <p>Selecciona el sabor:</p>
+                <div class="variation-buttons">
+                    <button class="var-btn active" data-variety="clasica" onclick="changeVariety('clasica', this)">Clásica</button>
+                    <button class="var-btn" data-variety="chocolate" onclick="changeVariety('chocolate', this)">Chocolate</button>
+                    <button class="var-btn" data-variety="queso" onclick="changeVariety('queso', this)">Queso</button>
+                </div>
+            </div>
+            
+            <div class="product-tags">
+                <span class="tag tag-pan-base">Corteza Crujiente</span>
+                <span class="tag tag-type">Miga Ligera</span>
+            </div>
+            
+            <p class="product-description-full" id="product-description-full">
+                La esencia de la panadería francesa. Barra alargada con corteza dorada y crujiente, y una miga esponjosa y ligera. Perfecta para bocadillos.
+            </p>
+        </div>
+        
+    </section>
+    
+    <footer class="footer">
+        <p>&copy; 2025 ESTEPA. Hecho por el Mejor Hermano del Mundo.</p>
+    </footer>
+    
+    
+    <script>
+        // 1. Objeto con los datos de las variedades de Baguette
+        const baguetteData = {
+            'clasica': {
+                title: "Baguette Clásico",
+                description: "Esta tradicional baguette francesa es ideal para acompañar cualquier plato o para preparar deliciosos sándwiches. Hecha con ingredientes de alta calidad, presenta una corteza firme y atractiva y una miga tierna y elástica.",
+                imageClass: "baguette-clasica-img"
+            },
+            'chocolate': {
+                title: "Baguette Chocolate",
+                description: "Una deliciosa baguette francesa rellena de suave chocolate, perfecta para disfrutar sola o acompañando tu café favorito, con una corteza crujiente y una miga tierna.",
+                imageClass: "baguette-chocolate-img"
+            },
+            'queso': {
+                title: "Baguette Queso",
+                description: "Una deliciosa baguette francesa rellena de suave chocolate, perfecta para disfrutar sola o acompañando tu café favorito, con una corteza crujiente y una miga tierna.",
+                imageClass: "baguette-queso-img"
+            }
+        };
+
+        // 2. Función para cambiar la variedad
+        function changeVariety(varietyKey, clickedButton) {
+            const data = baguetteData[varietyKey];
+            
+            // A. Cambiar Título y Descripción
+            document.getElementById('product-title-page').textContent = "Panadería Artesanal - " + data.title;
+            document.getElementById('product-detail-title').textContent = data.title;
+            document.getElementById('product-description-full').textContent = data.description;
+
+            // B. Cambiar Imagen (usando clases CSS)
+            const imgElement = document.getElementById('product-main-img');
+            // Quitamos todas las clases de imagen específicas antes de añadir la nueva (usando el prefijo baguette-)
+            imgElement.className = imgElement.className.replace(/\bbaguette-.*-img\b/g, ''); 
+            // Añadimos la nueva clase de imagen
+            imgElement.classList.add(data.imageClass);
+            
+            // C. Actualizar estado de los botones (Activo/Inactivo)
+            const buttons = document.querySelectorAll('.var-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            clickedButton.classList.add('active');
+        }
+    </script>
+</body>
+</html>

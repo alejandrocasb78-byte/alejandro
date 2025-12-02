@@ -1,0 +1,500 @@
+/* ---------------------------------------------------- */
+/* --- 1. Variables y Reset Básico --- */
+/* ---------------------------------------------------- */
+
+:root {
+    /* Paleta de Colores (Turquesa/Melocotón) */
+    --color-base: #fffcf8; 
+    --color-primary: #3b9c9c;      /* Turquesa Oscuro (Principal para fondos/cabeceras) */
+    --color-accent: #e8a87c;       /* Melocotón Quemado (Acento para botones/hover) */
+    
+    /* Colores de Texto y Neutros */
+    --color-text-light: #F5F5F5;   
+    --color-text-dark: #333333;    
+    --color-link-hover: #e8a87c;   
+
+    /* Tipografía y Espaciado */
+    --font-heading: 'Georgia', serif;
+    --font-body: 'Arial', sans-serif;
+    --spacing-sm: 10px;
+    --spacing-md: 20px;
+    --spacing-lg: 40px;
+    --border-radius: 8px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--color-text-dark);
+    line-height: 1.6;
+    background-color: var(--color-base); 
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.3s;
+}
+
+/* ---------------------------------------------------- */
+/* --- 2. BARRA DE NAVEGACIÓN --- */
+/* ---------------------------------------------------- */
+
+.main-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px var(--spacing-lg);
+    background-color: var(--color-primary); /* Turquesa Oscuro */
+    color: var(--color-text-light);
+    position: sticky; 
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.8em;
+    font-family: var(--font-heading);
+    font-weight: bold;
+}
+
+.menu a {
+    margin-left: var(--spacing-md);
+    padding: 5px 10px;
+    border-bottom: 2px solid transparent;
+}
+
+.menu a:hover {
+    color: var(--color-link-hover);
+    border-bottom: 2px solid var(--color-link-hover);
+}
+
+/* ---------------------------------------------------- */
+/* --- 3. SECCIÓN DE IMPACTO (HERO) --- */
+/* ---------------------------------------------------- */
+
+.hero-impacto {
+    height: 60vh; 
+    /* El color de fondo cubre si la imagen no carga */
+    background-color: var(--color-primary); 
+    background-image: url('img/hero-imagen-principal.jpg'); 
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; 
+    padding: 0 var(--spacing-lg);
+    position: relative;
+}
+
+.hero-impacto::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    /* Capa semi-oscura para mejorar la lectura */
+    background: rgba(0, 0, 0, 0.3); 
+}
+
+.hero-content {
+    color: var(--color-text-light);
+    z-index: 10; 
+    max-width: 500px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+.hero-content h2 {
+    font-size: 3.8em; 
+    margin-bottom: var(--spacing-sm);
+    font-family: var(--font-heading);
+}
+
+.hero-content p {
+    font-size: 1.5em;
+    opacity: 0.9;
+}
+
+/* ---------------------------------------------------- */
+/* --- 4. GALERÍA DE PREVISUALIZACIÓN (PREVIEW GRID) --- */
+/* ---------------------------------------------------- */
+
+.preview-section {
+    padding: var(--spacing-lg);
+    text-align: center;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    color: var(--color-primary);
+    font-size: 2.2em;
+    margin-bottom: var(--spacing-lg);
+}
+
+.preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-md);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.preview-card {
+    background-color: #FFFFFF;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: block;
+}
+
+.preview-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+}
+
+.card-img {
+    height: 200px; 
+    background-size: cover;
+    background-position: center;
+}
+
+/* --- IMÁGENES DE PREVISUALIZACIÓN (Las que nos diste) --- */
+.chocolate-clasica-prev { background-image: url('https://cdn0.recetasgratis.net/es/posts/1/9/6/torta_de_chocolate_esponjosa_10691_600.jpg'); background-color: #A16B5F; }
+.banano-prev { background-image: url('https://media.elgourmet.com/recetas/cover_nr9ydbsgt0_banana.jpg'); background-color: #F8E5A7; }
+.zanahoria-prev { background-image: url('https://recetas.encolombia.com/wp-content/uploads/2012/12/Torta-De-Zanahoria-Recetas.jpg'); background-color: #f7a46c; } 
+
+/* PANES */
+.masa-madre-prev { background-image: url('img/masa-madre-prev.jpg'); background-color: #D6976B; } 
+.croissant-prev { background-image: url('img/croissant-prev.jpg'); background-color: #F5C7A9; }
+.baguette-prev { background-image: url('img/baguette-prev.jpg'); background-color: #FFE0B2; }
+
+/* GALLETAS */
+.chocochips-prev { background-image: url('img/chocochips-prev.jpg'); background-color: #E8B980; }
+.mantequilla-prev { background-image: url('img/mantequilla-prev.jpg'); background-color: #FFF9C4; }
+.pistacho-prev { background-image: url('img/pistacho-prev.jpg'); background-color: #C8E6C9; }
+
+/* SANDWICHES */
+.serrano-prev { background-image: url('img/serrano-prev.jpg'); background-color: #FFC0CB; }
+.pollo-pesto-prev { background-image: url('img/pollo-pesto-prev.jpg'); background-color: #A5D6A7; }
+.mediterraneo-prev { background-image: url('img/mediterraneo-prev.jpg'); background-color: #BBDEFB; }
+
+/* GALLETAS PETS */
+.gatos-prev { background-image: url('img/gatos-prev.jpg'); background-color: #D1C4E9; }
+.perros-prev { background-image: url('img/perros-prev.jpg'); background-color: #F39C12; }
+.pets-varios-prev { background-image: url('img/pets-varios-prev.jpg'); background-color: #FFECB3; }
+
+
+.card-info {
+    padding: var(--spacing-md);
+    display: flex; 
+    justify-content: center;
+    align-items: center; 
+    height: 60px; 
+}
+
+.card-info h4 {
+    font-family: var(--font-heading);
+    color: var(--color-text-dark);
+    margin: 0; 
+    font-size: 1.2em;
+}
+
+
+/* --- BOTÓN DE VER MÁS AL FINAL DE LA SECCIÓN --- */
+
+.more-link-container {
+    text-align: center;
+    margin-top: var(--spacing-lg); 
+}
+
+.btn-primary {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: var(--color-accent); /* Melocotón Quemado */
+    color: var(--color-text-light);
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.3s, transform 0.2s;
+    font-weight: bold;
+    font-size: 1.1em;
+    text-decoration: none;
+}
+
+.btn-primary:hover {
+    background-color: #d8986a; 
+    transform: translateY(-2px);
+}
+
+/* ---------------------------------------------------- */
+/* --- 5. SECCIÓN PARALLAX (¡LA IMAGEN QUE SE MUEVE!) --- */
+/* ---------------------------------------------------- */
+
+.parallax-section {
+    /* **CAMBIO CLAVE: 100vh para pantalla completa** */
+    height: 100vh; 
+    
+    /* Usamos una imagen de ejemplo para el efecto. Reemplaza la URL. */
+    background-image: url('https://st2.depositphotos.com/1027198/8127/i/450/depositphotos_81270964-stock-photo-croissant-and-various-bread.jpg'); 
+    background-size: cover;
+    background-position: center;
+    
+    /* PROPIEDAD CLAVE DEL PARALLAX */
+    background-attachment: fixed; 
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    
+    /* Quitamos el margen superior e inferior, ya que será la primera sección */
+    margin: 0; 
+}
+
+/* Capa oscura para que la leyenda se lea bien */
+.parallax-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.45); 
+}
+
+.parallax-content {
+    z-index: 10;
+    color: var(--color-text-light);
+}
+
+.parallax-content h3 {
+    font-family: var(--font-heading);
+    /* Aumentamos un poco el tamaño del texto para que se vea mejor en pantalla completa */
+    font-size: 4em; 
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-accent); 
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+.parallax-content p {
+    font-size: 2em; /* Aumentamos el tamaño del subtítulo */
+    opacity: 0.9;
+}
+
+/* --- AJUSTE RESPONSIVO PARA MÓVILES (Importante) --- */
+@media (max-width: 768px) {
+    /* Mantenemos una altura razonable en móvil y quitamos el fixed attachment */
+    .parallax-section {
+        background-attachment: scroll;
+        height: 60vh; /* Se ajusta mejor al 60% de la pantalla que 100vh en móvil */
+    }
+    
+    .parallax-content h3 {
+        font-size: 2.5em; /* Ajustamos el tamaño del título en móvil */
+    }
+    
+    .parallax-content p {
+        font-size: 1.2em; 
+    }
+}
+
+/* ---------------------------------------------------- */
+/* --- 6. SEGUNDA SECCIÓN PARALLAX (PRODUCTOS) --- */
+/* ---------------------------------------------------- */
+
+.parallax-products {
+    /* Mantenemos la ALTURA A 100vh para pantalla completa */
+    height: 100vh; 
+    /* Quitamos el margen ya que queremos que ocupe todo el espacio vertical */
+    margin: 0;
+    
+    /* IMAGEN DE FONDO */
+    background-image: url('https://media.istockphoto.com/id/1405538150/es/foto/diferentes-tipos-de-pan-horneado.jpg?s=612x612&w=0&k=20&c=JGr0KzkCl_wc39snbAiOFcOFngcgR0PJxXEvMNZnBFg='); 
+    background-size: cover;
+    background-position: center;
+    
+    /* EFECTO PARALLAX */
+    background-attachment: fixed;
+    
+    /* ALINEACIÓN A LA IZQUIERDA */
+    display: flex;
+    justify-content: flex-start; /* Alinea el contenido al inicio (izquierda) */
+    align-items: center;
+    text-align: left; /* Asegura que el texto se alinee a la izquierda */
+    padding: 0 var(--spacing-lg); /* Agrega espacio a la izquierda para que el texto no se pegue al borde */
+}
+
+/* Superposición oscura para mejorar la legibilidad del texto */
+.parallax-products::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.45); 
+}
+
+/* Contenido de la leyenda */
+.parallax-products .parallax-content {
+    z-index: 10;
+    color: var(--color-text-light);
+    text-align: left; /* Confirma la alineación del texto dentro del bloque */
+    max-width: 600px; /* Limita el ancho del texto para mejor lectura */
+}
+
+.parallax-products .parallax-content h3 {
+    font-size: 3.5em; /* Aumentado ligeramente para el 100vh */
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-accent); /* Color de acento para destacar */
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+.parallax-products .parallax-content p {
+    font-size: 1.8em; /* Aumentado ligeramente */
+    opacity: 0.9;
+}
+
+/* AJUSTE RESPONSIVO para el segundo parallax */
+@media (max-width: 768px) {
+    .parallax-products {
+        /* Desactivamos el parallax y reducimos la altura en móvil */
+        background-attachment: scroll;
+        height: 60vh; /* Altura más manejable */
+        justify-content: center; /* Centramos el contenido en móvil */
+        text-align: center;
+        padding: var(--spacing-lg);
+    }
+    
+    .parallax-products .parallax-content {
+        text-align: left;
+    }
+    
+    .parallax-products .parallax-content h3 {
+        font-size: 2.2em;
+    }
+}
+
+/* ---------------------------------------------------- */
+/* --- 7. TERCERA SECCIÓN PARALLAX (DERECHA) --- */
+/* ---------------------------------------------------- */
+
+.parallax-right {
+    /* Altura completa, sin márgenes */
+    height: 100vh; 
+    margin: 0;
+    
+    /* CAMBIO CLAVE: Nueva imagen de fondo para esta capa */
+    background-image: url('https://media.istockphoto.com/id/496564915/es/foto/pan-y-buns.jpg?s=612x612&w=0&k=20&c=v8SzuZIitjFLG8QCJosYOTBC8pD1U_FAiHSPI5MuuLg='); 
+    background-size: cover;
+    background-position: center;
+    
+    /* EFECTO PARALLAX */
+    background-attachment: fixed;
+    
+    /* ALINEACIÓN A LA DERECHA */
+    display: flex;
+    /* CAMBIO CLAVE 1: Alinea el contenido al final (derecha) */
+    justify-content: flex-end; 
+    align-items: center;
+    text-align: right; 
+    padding: 0 var(--spacing-lg); 
+}
+
+/* Reutilizamos el before para la capa oscura */
+
+.parallax-right .parallax-content {
+    z-index: 10;
+    color: var(--color-text-light);
+    /* Confirma la alineación del texto dentro del bloque */
+    text-align: right; 
+    max-width: 600px;
+}
+
+.parallax-right .parallax-content h3 {
+    font-size: 3.5em; 
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-accent); 
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+.parallax-right .parallax-content p {
+    font-size: 1.8em; 
+    opacity: 0.9;
+}
+
+/* AJUSTE RESPONSIVO para el tercer parallax */
+@media (max-width: 768px) {
+    .parallax-right {
+        background-attachment: scroll;
+        height: 60vh; 
+        /* Centramos el contenido en móvil */
+        justify-content: center; 
+        text-align: center;
+        padding: var(--spacing-lg);
+    }
+    
+    .parallax-right .parallax-content {
+        text-align: center;
+    }
+}
+
+/* ---------------------------------------------------- */
+/* --- 6. PIE DE PÁGINA (FOOTER) --- */
+/* ---------------------------------------------------- */
+
+.footer {
+    background-color: var(--color-text-dark); 
+    color: var(--color-text-light);
+    text-align: center;
+    padding: var(--spacing-md);
+    font-size: 0.9em;
+}
+
+/* ---------------------------------------------------- */
+/* --- 7. RESPONSIVO (AJUSTES PARA MÓVILES) --- */
+/* ---------------------------------------------------- */
+
+@media (max-width: 768px) {
+    /* Navegación apilada */
+    .main-nav {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .menu {
+        margin-top: 10px;
+    }
+    
+    .menu a {
+        margin: 5px 10px;
+        display: inline-block;
+    }
+
+    /* Título más pequeño en el Hero */
+    .hero-content h2 {
+        font-size: 2.5em; 
+    }
+    .hero-content p {
+        font-size: 1em; 
+    }
+    
+    /* El parallax se ve mejor si la imagen no se fija en móvil */
+    .parallax-section {
+        background-attachment: scroll;
+        height: 400px;
+    }
+    
+    .parallax-content h3 {
+        font-size: 2em;
+    }
+}

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="product-title-page">Panadería Artesanal - Hojaldres</title>
+    <link rel="stylesheet" href="../../Diseño.css">
+    <link rel="stylesheet" href="Panes.css"> 
+</head>
+<body>
+
+    <nav class="navbar main-nav">
+        <h1 class="logo">ESTEPA</h1>
+        <div class="menu">
+            <a href="../tortas/index.html">Tortas</a>
+            <a href="index.html">Panes</a>
+            <a href="../galletas/index.html">Galletas</a>
+            <a href="../sandwiches/index.html">Sandwiches</a>
+            <a href="../pets/index.html">Pets</a>
+        </div>
+    </nav>
+    
+    <header class="product-header">
+        <a href="index.html" class="back-link">&larr; Volver a Panes</a>
+    </header>
+
+    <section class="product-detail-container">
+        
+        <div class="product-image-area">
+            <div id="product-main-img" class="product-main-img hojaldres-croissant-img"></div>
+        </div>
+
+        <div class="product-info-area">
+            
+            <h2 class="product-detail-title" id="product-detail-title">Croissant Clásico</h2>
+            
+            <div class="product-variations">
+                <p>Selecciona la especialidad:</p>
+                <div class="variation-buttons">
+                    <button class="var-btn active" data-variety="croissant" onclick="changeVariety('croissant', this)">Croissant</button>
+                    <button class="var-btn" data-variety="almendras" onclick="changeVariety('almendras', this)">Almendras</button>
+                    <button class="var-btn" data-variety="chocolate" onclick="changeVariety('chocolate', this)">Chocolate</button>
+                    <button class="var-btn" data-variety="caracol" onclick="changeVariety('caracol', this)">Caracol</button>
+                </div>
+            </div>
+            
+            <div class="product-tags">
+                <span class="tag tag-pan-base">Base: Mantequilla</span>
+                <span class="tag tag-type">Laminado y Fermentado</span>
+            </div>
+            
+            <p class="product-description-full" id="product-description-full">
+                El clásico hojaldre francés. Mantequilla de alta calidad laminada en finas capas para lograr una miga aireada y una corteza dorada y crujiente.
+            </p>
+        </div>
+        
+    </section>
+    
+    <footer class="footer">
+        <p>&copy; 2025 ESTEPA. Hecho por el Mejor Hermano del Mundo.</p>
+    </footer>
+    
+    
+    <script>
+        // 1. Objeto con los datos de las variedades de Hojaldres
+        const hojaldresData = {
+            'croissant': {
+                title: "Croissant Clásico",
+                description: "Croissants hojaldrados hechos a mano.",
+                imageClass: "hojaldres-croissant-img"
+            },
+            'almendras': {
+                title: "Croissant de Almendras",
+                description: "Croissant de almendra horneado dos veces, relleno de mantequilla de almendra y cubierto con láminas de almendra.",
+                imageClass: "hojaldres-almendras-img"
+            },
+            'chocolate': {
+                title: "Croissant de Chocolate",
+                description: "Crujiente croissant con una franja de chocolate en el centro.",
+                imageClass: "hojaldres-chocolate-img"
+            },
+            'caracol': {
+                title: "Caracol / Pan Suizo",
+                description: "Pastel de hojaldre enrollado con crema de vainilla y jugosas pasas.",
+                imageClass: "hojaldres-caracol-img"
+            }
+        };
+
+        // 2. Función para cambiar la variedad (Asegúrate de que esta función no colisione con la de Masa Madre si usas un archivo JS externo)
+        function changeVariety(varietyKey, clickedButton) {
+            const data = hojaldresData[varietyKey];
+            
+            // A. Cambiar Título y Descripción
+            document.getElementById('product-title-page').textContent = "Panadería Artesanal - " + data.title;
+            document.getElementById('product-detail-title').textContent = data.title;
+            document.getElementById('product-description-full').textContent = data.description;
+
+            // B. Cambiar Imagen (usando clases CSS)
+            const imgElement = document.getElementById('product-main-img');
+            // Quitamos todas las clases de imagen específicas antes de añadir la nueva
+            imgElement.className = imgElement.className.replace(/\bhojaldres-.*-img\b/g, ''); 
+            // Añadimos la nueva clase de imagen
+            imgElement.classList.add(data.imageClass);
+            
+            // C. Actualizar estado de los botones (Activo/Inactivo)
+            const buttons = document.querySelectorAll('.var-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            clickedButton.classList.add('active');
+        }
+    </script>
+</body>
+</html>
